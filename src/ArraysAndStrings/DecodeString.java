@@ -1,5 +1,7 @@
 package ArraysAndStrings;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.Objects;
 import java.util.Stack;
 
@@ -24,9 +26,41 @@ Output: "accaccacc"
 * */
 public class DecodeString {
     public static void main(String[] args) {
-        System.out.println(decodeString("2[abc]3[cd]ef"));
+        System.out.println(decodeStringWithoutAuxStack("2[a2[c]]"));
 
     }
+
+    public static String decodeStringWithoutAuxStack(String s) {
+        Deque<Integer> repetitions = new ArrayDeque<>();
+        Deque<StringBuilder> strings = new ArrayDeque<>();
+
+        StringBuilder current = new StringBuilder();
+        StringBuilder repetition = new StringBuilder();
+
+        for(int i = 0; i < s.length(); i++) {
+            char character = s.charAt(i);
+
+            if(Character.isDigit(character)) {
+                repetition.append(character);
+            } else if( character == '[') {
+                repetitions.push(Integer.parseInt(repetition.toString()));
+                strings.push(current);
+                current = new StringBuilder();
+                repetition = new StringBuilder();
+            } else if(character == ']') {
+                StringBuilder previous = strings.pop();
+                previous.append(current.toString().repeat(repetitions.pop()));
+                current = previous;
+            } else {
+                current.append(character);
+            }
+
+        }
+
+        return current.toString();
+
+    }
+
     public static String decodeString(String s) {
         StringBuilder sb = new StringBuilder();
         Stack<String> auxStack  =  new Stack<String>();
