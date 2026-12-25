@@ -24,17 +24,15 @@ public class LoopDetection {
 
 
         System.out.println(n.next);
-        System.out.println(loopDetection(n));
+        System.out.println(detectCycle(n));
     }
-    private static Node loopDetection(Node n) {
-        if(n == null || n.next == null )
+    private static Node detectCycle(Node head) {
+        if(head == null || head.next == null )
             return null;
 
         //Determined if is cycled
-        Node slow = n;
-        Node fast = n;
-
-        Node aux;
+        Node slow = head;
+        Node fast = head;
 
         while (fast != null && fast.next != null) {
             slow = slow.next;
@@ -49,17 +47,15 @@ public class LoopDetection {
         if(fast == null || fast.next == null)
             return null;
 
-        //Find who is found first in the linked-list slow or slow.next
-        slow = n;
+        slow = head;
 
-        while (slow.next != null) {
-            if(slow == fast)
-                return slow;
+        slow = head;
 
+        while (slow != fast) {
             slow = slow.next;
             fast = fast.next;
         }
 
-        return null;
+        return slow;
     }
 }
